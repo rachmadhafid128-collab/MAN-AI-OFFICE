@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAN AI OFFICE</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#07111f;
+color:white;
+}
+header{
+padding:22px;
+text-align:center;
+background:#0d1b30;
+border-bottom:2px solid #00d9ff;
+}
+h1{
+color:#00d9ff;
+text-shadow:0 0 15px #00bfff;
+margin:5px;
+}
+.subtitle{color:#9ebbd1}
+.container{padding:20px;max-width:900px;margin:auto}
+.status{
+background:#10253b;
+padding:16px;
+border:1px solid #00cfff;
+border-radius:12px;
+margin-bottom:20px;
+}
+.status span{color:#00ffad}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+.card{
+background:#10243b;
+border:1px solid #087da8;
+border-radius:12px;
+padding:20px;
+min-height:115px;
+}
+.card h3{color:#00d9ff;margin-top:0}
+button{
+background:#007fa8;
+border:0;
+color:white;
+padding:12px 18px;
+border-radius:8px;
+font-size:15px;
+margin-top:10px;
+}
+button:active{background:#00bfff}
+#response{
+background:#10253b;
+padding:16px;
+border-radius:10px;
+margin-top:15px;
+border:1px solid #00d9ff;
+}
+footer{text-align:center;color:#829bb0;padding:25px}
+@media(max-width:450px){
+.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>MAN AI OFFICE</h1>
+<div class="subtitle">FUTURE INTELLIGENCE CENTER</div>
+</header>
+
+<div class="container">
+<div class="status">
+<strong>OFFICE STATUS:</strong>
+<span> ● ONLINE</span>
+<br><br>
+<strong>DIRECTOR:</strong> MAN
+</div>
+
+<h2>🏢 Ruang Kerja Virtual</h2>
+<div class="grid">
+<div class="card">
+<h3>👑 Direktur AI</h3>
+<p>Pusat kendali kantor MAN.</p>
+</div>
+<div class="card">
+<h3>🤖 AI Assistant</h3>
+<p>Asisten digital kantor.</p>
+</div>
+<div class="card">
+<h3>💻 Ruang Programmer</h3>
+<p>Tempat pengembangan sistem.</p>
+</div>
+<div class="card">
+<h3>📊 Ruang Analisis</h3>
+<p>Pusat analisis informasi.</p>
+</div>
+<div class="card">
+<h3>🎨 Ruang Kreatif</h3>
+<p>Tempat ide dan desain.</p>
+</div>
+<div class="card">
+<h3>⚙️ Ruang Operasional</h3>
+<p>Pusat aktivitas kantor.</p>
+</div>
+</div>
+
+<h2>💬 Perintah Direktur</h2>
+<input id="command" placeholder="Tulis perintah di sini..."
+style="width:100%;padding:14px;border-radius:8px;border:1px solid #00d9ff;background:#10243b;color:white">
+<button onclick="runCommand()">Kirim Perintah</button>
+
+<div id="response">
+Sistem MAN AI OFFICE siap menerima perintah.
+</div>
+</div>
+
+<footer>MAN AI OFFICE © 2026 | FASE 1</footer>
+
+<script>
+function runCommand(){
+let command=document.getElementById("command").value;
+let response=document.getElementById("response");
+if(!command.trim()){
+response.innerText="Silakan tulis perintah terlebih dahulu.";
+return;
+}
+response.innerText="Perintah diterima: "+command+
+"\nStatus: Tersimpan di tampilan lokal. AI online belum dihubungkan.";
+document.getElementById("command").value="";
+}
+</script>
+</body>
+</html>
