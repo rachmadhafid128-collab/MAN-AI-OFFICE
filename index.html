@@ -3,139 +3,225 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAN AI OFFICE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAN AI OFFICE 3D</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#07111f;
-color:white;
-}
-header{
-padding:22px;
-text-align:center;
-background:#0d1b30;
-border-bottom:2px solid #00d9ff;
-}
-h1{
-color:#00d9ff;
-text-shadow:0 0 15px #00bfff;
-margin:5px;
-}
-.subtitle{color:#9ebbd1}
-.container{padding:20px;max-width:900px;margin:auto}
-.status{
-background:#10253b;
-padding:16px;
-border:1px solid #00cfff;
-border-radius:12px;
-margin-bottom:20px;
-}
-.status span{color:#00ffad}
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-}
-.card{
-background:#10243b;
-border:1px solid #087da8;
-border-radius:12px;
-padding:20px;
-min-height:115px;
-}
-.card h3{color:#00d9ff;margin-top:0}
-button{
-background:#007fa8;
-border:0;
-color:white;
-padding:12px 18px;
-border-radius:8px;
-font-size:15px;
-margin-top:10px;
-}
-button:active{background:#00bfff}
-#response{
-background:#10253b;
-padding:16px;
-border-radius:10px;
-margin-top:15px;
-border:1px solid #00d9ff;
-}
-footer{text-align:center;color:#829bb0;padding:25px}
-@media(max-width:450px){
-.grid{grid-template-columns:1fr}
-}
+body{margin:0;background:#050c19;color:white;font-family:Arial}
+header{padding:14px;text-align:center;background:#0c1c32;border-bottom:1px solid #00dfff}
+h1{color:#00e5ff;text-shadow:0 0 15px #00cfff;margin:4px}
+small{color:#a6c6df}
+#scene{width:100%;height:62vh;min-height:350px;display:block}
+.info{padding:14px}
+.status{background:#10243d;padding:12px;border:1px solid #087fa8;border-radius:10px}
+.online{color:#00ffad}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.card{background:#10243d;border:1px solid #087fa8;border-radius:9px;padding:12px}
+.card b{color:#00dcff}
+button{background:#007fba;color:white;border:0;padding:12px;border-radius:8px;margin:5px 3px}
+.hint{color:#9bb6ce;font-size:12px}
+footer{text-align:center;color:#8099ad;padding:20px}
 </style>
 </head>
 <body>
 <header>
 <h1>MAN AI OFFICE</h1>
-<div class="subtitle">FUTURE INTELLIGENCE CENTER</div>
+<small>3D FUTURE INTELLIGENCE CENTER</small>
 </header>
 
-<div class="container">
+<canvas id="scene"></canvas>
+
+<div class="info">
 <div class="status">
-<strong>OFFICE STATUS:</strong>
-<span> ● ONLINE</span>
-<br><br>
-<strong>DIRECTOR:</strong> MAN
+<b>OFFICE STATUS:</b> <span class="online">● ONLINE</span><br><br>
+<b>AI ROBOTS:</b> 4 ACTIVE
 </div>
 
-<h2>🏢 Ruang Kerja Virtual</h2>
+<p class="hint">Geser layar untuk memutar kamera. Cubit layar untuk memperbesar atau memperkecil.</p>
+
+<h3>🤖 TIM AI OFFICE</h3>
 <div class="grid">
-<div class="card">
-<h3>👑 Direktur AI</h3>
-<p>Pusat kendali kantor MAN.</p>
-</div>
-<div class="card">
-<h3>🤖 AI Assistant</h3>
-<p>Asisten digital kantor.</p>
-</div>
-<div class="card">
-<h3>💻 Ruang Programmer</h3>
-<p>Tempat pengembangan sistem.</p>
-</div>
-<div class="card">
-<h3>📊 Ruang Analisis</h3>
-<p>Pusat analisis informasi.</p>
-</div>
-<div class="card">
-<h3>🎨 Ruang Kreatif</h3>
-<p>Tempat ide dan desain.</p>
-</div>
-<div class="card">
-<h3>⚙️ Ruang Operasional</h3>
-<p>Pusat aktivitas kantor.</p>
-</div>
+<div class="card"><b>👑 MAN DIRECTOR</b><p>Direktur AI</p><small class="online">● Aktif</small></div>
+<div class="card"><b>💻 PROGRAMMER</b><p>Pengembang sistem</p><small class="online">● Aktif</small></div>
+<div class="card"><b>📊 ANALYST</b><p>Analis informasi</p><small class="online">● Aktif</small></div>
+<div class="card"><b>🎨 CREATIVE</b><p>Desainer digital</p><small class="online">● Aktif</small></div>
 </div>
 
-<h2>💬 Perintah Direktur</h2>
-<input id="command" placeholder="Tulis perintah di sini..."
-style="width:100%;padding:14px;border-radius:8px;border:1px solid #00d9ff;background:#10243b;color:white">
-<button onclick="runCommand()">Kirim Perintah</button>
-
-<div id="response">
-Sistem MAN AI OFFICE siap menerima perintah.
-</div>
+<h3>🎮 KENDALI KANTOR</h3>
+<button onclick="resetCamera()">Reset Kamera</button>
+<button onclick="toggleAnimation()">Gerakan Robot</button>
+<div class="status" id="message">Selamat datang di MAN AI OFFICE 3D!</div>
 </div>
 
-<footer>MAN AI OFFICE © 2026 | FASE 1</footer>
+<footer>MAN AI OFFICE © 2026 | FASE 2</footer>
 
-<script>
-function runCommand(){
-let command=document.getElementById("command").value;
-let response=document.getElementById("response");
-if(!command.trim()){
-response.innerText="Silakan tulis perintah terlebih dahulu.";
-return;
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import {OrbitControls} from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+
+const canvas=document.getElementById('scene');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x071326);
+scene.fog=new THREE.Fog(0x071326,18,35);
+
+const camera=new THREE.PerspectiveCamera(
+55,canvas.clientWidth/canvas.clientHeight,0.1,100
+);
+camera.position.set(11,10,14);
+
+const renderer=new THREE.WebGLRenderer({
+canvas,antialias:true
+});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(canvas.clientWidth,canvas.clientHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.target.set(0,1,0);
+controls.maxPolarAngle=Math.PI/2.05;
+controls.minDistance=5;
+controls.maxDistance=25;
+
+scene.add(new THREE.HemisphereLight(0x9bdfff,0x15213a,2));
+
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(5,12,8);
+light.castShadow=true;
+scene.add(light);
+
+function material(color,emissive=0x000000){
+return new THREE.MeshStandardMaterial({
+color,emissive,roughness:.45
+});
 }
-response.innerText="Perintah diterima: "+command+
-"\nStatus: Tersimpan di tampilan lokal. AI online belum dihubungkan.";
-document.getElementById("command").value="";
+
+function cube(x,y,z,sx,sy,sz,color){
+const obj=new THREE.Mesh(
+new THREE.BoxGeometry(sx,sy,sz),material(color)
+);
+obj.position.set(x,y,z);
+obj.castShadow=true;
+obj.receiveShadow=true;
+scene.add(obj);
+return obj;
 }
+
+// Lantai kantor
+cube(0,-.2,0,18,.4,14,0x142c48);
+
+// Grid neon
+const grid=new THREE.GridHelper(18,18,0x00bfff,0x244b70);
+grid.position.y=.015;
+scene.add(grid);
+
+// Dinding kantor terbuka
+cube(0,3,-7,18,6,.3,0x102b49);
+cube(-9,2.5,0,.3,5,14,0x102b49);
+cube(9,2.5,0,.3,5,14,0x102b49);
+
+// Lampu garis
+for(let x=-7;x<=7;x+=2){
+cube(x,5.8,-6.7,.08,.08,.08,0x00ccff);
+}
+
+// Meja dan komputer
+function desk(x,z){
+cube(x,.8,z,2.2,.18,1,0x253d59);
+cube(x,.35,z, .12,.8,.12,0x6586a2);
+cube(x,.35,z, .12,.8,.12,0x6586a2);
+const screen=cube(x,1.45,z-.3,.85,.9,.12,0x06101d);
+screen.material=material(0x008cbd,0x004d75);
+cube(x,1.45,z-.22,.65,.65,.03,0x007fa8);
+}
+desk(-5,-3);
+desk(0,-3);
+desk(5,-3);
+desk(-3,2);
+desk(3,2);
+
+// Robot
+const robots=[];
+function robot(x,z,color,name){
+const group=new THREE.Group();
+group.position.set(x,0,z);
+scene.add(group);
+
+const bodyMat=material(color,0x003344);
+const dark=material(0x142b44);
+const glow=material(0x00dfff,0x00aaff);
+
+function part(geo,mat,px,py,pz){
+const m=new THREE.Mesh(geo,mat);
+m.position.set(px,py,pz);
+m.castShadow=true;
+group.add(m);
+return m;
+}
+
+part(new THREE.CylinderGeometry(.32,.4,.8,16),bodyMat,0,1.15,0);
+const head=part(new THREE.SphereGeometry(.34,20,16),dark,0,1.85,0);
+part(new THREE.BoxGeometry(.42,.09,.05),glow,0,1.88,.3);
+
+const armL=part(new THREE.CylinderGeometry(.09,.09,.65),bodyMat,-.45,1.25,0);
+const armR=part(new THREE.CylinderGeometry(.09,.09,.65),bodyMat,.45,1.25,0);
+armL.rotation.z=-.4;
+armR.rotation.z=.4;
+
+part(new THREE.CylinderGeometry(.13,.16,.55),dark,-.2,.45,0);
+part(new THREE.CylinderGeometry(.13,.16,.55),dark,.2,.45,0);
+
+const ring=part(new THREE.TorusGeometry(.43,.025,8,32),glow,0,.9,0);
+ring.rotation.x=Math.PI/2;
+
+robots.push({group,head,armL,armR,name,phase:Math.random()*6});
+}
+
+robot(0,4,0x1598c5,'MAN DIRECTOR');
+robot(-5,-1,0x168cbd,'PROGRAMMER');
+robot(0,-1,0x15a8a0,'ANALYST');
+robot(5,-1,0x7770dc,'CREATIVE');
+
+let moving=true;
+window.toggleAnimation=()=>{
+moving=!moving;
+document.getElementById('message').textContent=
+moving?'Gerakan robot aktif.':'Gerakan robot dihentikan.';
+};
+
+window.resetCamera=()=>{
+camera.position.set(11,10,14);
+controls.target.set(0,1,0);
+controls.update();
+};
+
+function animate(time){
+requestAnimationFrame(animate);
+if(moving){
+robots.forEach((r,i)=>{
+const t=time*.001+r.phase;
+r.group.position.y=.06+Math.sin(t*2)*.06;
+r.head.rotation.y=Math.sin(t)*.25;
+r.armL.rotation.z=-.4+Math.sin(t*3)*.15;
+r.armR.rotation.z=.4-Math.sin(t*3)*.15;
+});
+}
+controls.update();
+renderer.render(scene,camera);
+}
+animate(0);
+
+function resize(){
+const w=canvas.clientWidth;
+const h=canvas.clientHeight;
+camera.aspect=w/h;
+camera.updateProjectionMatrix();
+renderer.setSize(w,h);
+}
+new ResizeObserver(resize).observe(canvas);
 </script>
 </body>
 </html>
