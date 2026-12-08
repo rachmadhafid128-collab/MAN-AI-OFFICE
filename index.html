@@ -21,6 +21,29 @@ small{color:#a6c6df}
 button{background:#007fba;color:white;border:0;padding:12px;border-radius:8px;margin:5px 3px}
 .hint{color:#9bb6ce;font-size:12px}
 footer{text-align:center;color:#8099ad;padding:20px}
+
+/* === Mission workspace MVP === */
+.mission-area{max-width:1180px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,.8fr);gap:15px;text-align:left}.mission-panel{background:linear-gradient(180deg,#0d1b2e,#091626);border:1px solid #24506a;border-radius:16px;padding:18px;box-shadow:0 12px 30px #0003}.mission-panel h3{margin:0 0 4px}.mission-sub{color:#a6c6df;font-size:13px;margin:0 0 15px}.mission-label{display:block;margin:13px 0 6px;font-size:13px;font-weight:bold}.mission-area textarea,.mission-area select{width:100%;background:#071321;color:#e8f2ff;border:1px solid #25435d;border-radius:9px;padding:10px;font:inherit}.mission-area textarea{min-height:110px;resize:vertical}.mission-area #mvpMission{min-height:78px}.mission-area select{min-height:42px}.mvp-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}.mvp-file{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:9px;background:#081523;border:1px dashed #31516a;border-radius:9px;padding:10px;color:#a6c6df;font-size:12px}.mvp-help{font-size:11px;color:#91a9bf;margin-top:4px}.mvp-btn{border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer;margin:6px 5px 0 0}.mvp-run{background:linear-gradient(100deg,#49d6ff,#58e4bb);color:#071522}.mvp-alt{color:#d9e9f5;background:#18314a;border:1px solid #294963}.mvp-row-actions{display:flex;flex-wrap:wrap;align-items:center;margin-top:8px}.mvp-note{font-size:11px;color:#ffc96a}.mvp-list{display:grid;gap:8px;margin-top:12px}.mvp-task{cursor:pointer;border:1px solid #203d56;background:#091727;border-radius:10px;padding:10px}.mvp-task.active{border-color:#53dcff;box-shadow:0 0 0 1px #53dcff44}.mvp-task-title{font-weight:bold;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mvp-task-meta{display:flex;justify-content:space-between;color:#91a9bf;font-size:10px;margin-top:5px;gap:5px}.mvp-badge{border-radius:99px;padding:2px 7px;background:#123b33;color:#57e6b1;font-size:10px}.mvp-empty{text-align:center;color:#91a9bf;padding:16px;border:1px dashed #254158;border-radius:10px;font-size:13px}.mvp-result{border-top:1px solid #1c344b;margin-top:14px;padding-top:12px}.mvp-result pre{white-space:pre-wrap;color:#d9e8f4;background:#081522;border:1px solid #1c374d;border-radius:9px;padding:12px;max-height:300px;overflow:auto;font:12px/1.55 ui-monospace,monospace}.mvp-mini{background:#172b41;color:#d4e6f4;border:1px solid #2b4860;border-radius:7px;padding:6px 9px;cursor:pointer}.mvp-team{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mvp-team div{padding:10px;border-radius:9px;border:1px solid #1e3d57;background:#0a1828}.mvp-team b{display:block;font-size:12px}.mvp-team small{font-size:10px;color:#a6c6df}.mvp-processing{color:#ffc96a;font-size:12px;margin-top:9px}.mvp-processing i{display:block;height:3px;background:linear-gradient(90deg,#18334a,#53dcff,#18334a);background-size:200% 100%;animation:mvpflow 1s linear infinite;margin:8px 0;border-radius:8px}.mvp-privacy{border:1px solid #644f2a;background:#221c11;color:#ffe0a3;padding:9px 11px;border-radius:9px;font-size:11px;margin-top:10px}.mvp-openai-settings{display:none;margin-top:9px}.mvp-openai-settings.visible{display:block}.mvp-online{color:#57e6b1}.mvp-local{color:#ffc96a}@keyframes mvpflow{to{background-position:-200% 0}}@media(max-width:780px){.mission-area{grid-template-columns:1fr}.mvp-row{grid-template-columns:1fr}}
+
+
+/* === Fase 3: kantor 3D terhubung misi === */
+.mvp-badge.working{background:#4a3510;color:#ffc94d}
+.mvp-badge.done{background:#123b33;color:#57e6b1}
+.mvp-badge.error{background:#4a1a20;color:#ff8f98}
+.agent-card.working{border-color:#7a5a1c;background:#141f2d}
+.agent-card.done{border-color:#1e5b48}
+.agent-card.error{border-color:#6a2530}
+.agent-state{display:inline-block;margin-top:6px;font-size:10px;font-weight:bold;border-radius:99px;padding:3px 8px;background:#16324a;color:#9fd8ff}
+.agent-state.working{background:#4a3510;color:#ffc94d}
+.agent-state.done{background:#123b33;color:#57e6b1}
+.agent-state.error{background:#4a1a20;color:#ff8f98}
+.agent-task{font-size:11px;color:#9bb6ce;margin:7px 0 5px;line-height:1.45}
+.hud-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:7px 0;border-bottom:1px solid #16324a}
+.hud-row span{color:#91a9bf}.hud-row b{color:#dff0ff;text-align:right}
+.hud-check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#bcd6ea;margin-top:11px}
+.hud-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.online{color:#00ffad}.busy{color:#ffc94d}.fail{color:#ff8f98}
+@media(max-width:780px){#scene{height:48vh;min-height:280px}}
 </style>
 </head>
 <body>
@@ -34,17 +57,17 @@ footer{text-align:center;color:#8099ad;padding:20px}
 <div class="info">
 <div class="status">
 <b>OFFICE STATUS:</b> <span class="online">● ONLINE</span><br><br>
-<b>AI ROBOTS:</b> 4 ACTIVE
+<b>AI ROBOTS:</b> <span id="officeRoster">4 SIAP</span>
 </div>
 
-<p class="hint">Geser layar untuk memutar kamera. Cubit layar untuk memperbesar atau memperkecil.</p>
+<p class="hint">Geser layar untuk memutar kamera, cubit untuk zoom, dan <b>ketuk robot</b> untuk memilih agen yang bertugas.</p>
 
 <h3>🤖 TIM AI OFFICE</h3>
 <div class="grid">
-<div class="card"><b>👑 MAN DIRECTOR</b><p>Direktur AI</p><small class="online">● Aktif</small></div>
-<div class="card"><b>💻 PROGRAMMER</b><p>Pengembang sistem</p><small class="online">● Aktif</small></div>
-<div class="card"><b>📊 ANALYST</b><p>Analis informasi</p><small class="online">● Aktif</small></div>
-<div class="card"><b>🎨 CREATIVE</b><p>Desainer digital</p><small class="online">● Aktif</small></div>
+<div class="card"><b>👑 MAN DIRECTOR</b><p>Direktur AI</p><small class="online" data-live="MAN DIRECTOR">● Siap</small></div>
+<div class="card"><b>💻 PROGRAMMER</b><p>Pengembang sistem</p><small class="online" data-live="PROGRAMMER">● Siap</small></div>
+<div class="card"><b>📊 ANALYST</b><p>Analis informasi</p><small class="online" data-live="ANALYST">● Siap</small></div>
+<div class="card"><b>🎨 CREATIVE</b><p>Desainer digital</p><small class="online" data-live="CREATIVE">● Siap</small></div>
 </div>
 
 <h3>🎮 KENDALI KANTOR</h3>
@@ -53,7 +76,22 @@ footer{text-align:center;color:#8099ad;padding:20px}
 <div class="status" id="message">Selamat datang di MAN AI OFFICE 3D!</div>
 </div>
 
-<footer>MAN AI OFFICE © 2026 | FASE 2</footer>
+
+<section class="mission-area" aria-label="Ruang kerja misi">
+ <div class="mission-panel"><h3>✦ Buat misi</h3><p class="mission-sub">Instruksi, materi, status, dan hasil tersimpan di browser ini hingga riwayat dihapus. Mode OpenAI mengirim instruksi dan materi ke backend serta OpenAI.</p>
+  <label class="mission-label" for="mvpMission">Instruksi misi</label><textarea id="mvpMission" maxlength="3000" placeholder="Contoh: Ringkas materi ini untuk briefing, soroti keputusan dan tindakan berikutnya."></textarea>
+  <label class="mission-label" for="mvpContent">Konten yang diproses</label><textarea id="mvpContent" maxlength="30000" placeholder="Tempel teks, catatan, draf, atau data yang ingin dikerjakan…"></textarea>
+  <div class="mvp-file"><span>Atau muat berkas teks (TXT, MD, CSV, JSON; maks. 2 MB)</span><input id="mvpFile" type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"></div><div class="mvp-help" id="mvpFileName">Berkas opsional. Konten tidak diunggah ke server.</div>
+  <div class="mvp-row"><div><label class="mission-label" for="mvpEngine">Mesin pemrosesan</label><select id="mvpEngine"><option value="local">Pemrosesan lokal (tanpa API)</option><option value="openai">OpenAI · GPT-4.1 mini</option></select></div><div><label class="mission-label" for="mvpMode">Cara kerja</label><select id="mvpMode"><option value="summary">Ringkas & poin penting</option><option value="actions">Ekstrak tindakan/keputusan</option><option value="draft">Buat draf berdasarkan misi</option><option value="analyze">Analisis struktur konten</option></select></div><div><label class="mission-label" for="mvpOwner">Penanggung jawab (simulasi rute)</label><select id="mvpOwner"><option value="MAN DIRECTOR">👑 MAN DIRECTOR</option><option value="ANALYST">📊 ANALYST</option><option value="CREATIVE">🎨 CREATIVE</option><option value="PROGRAMMER">💻 PROGRAMMER</option></select></div></div>
+  <div id="mvpOpenAISettings" class="mvp-openai-settings"><label class="mission-label" for="mvpAccessCode">Kode akses backend (jika diminta administrator)</label><input id="mvpAccessCode" type="password" autocomplete="off" placeholder="Bukan API key OpenAI"><div class="mvp-help">Kode akses aplikasi hanya dipakai untuk permintaan ini dan tidak disimpan.</div><div class="mvp-privacy">Saat memilih OpenAI, instruksi dan konten yang kamu masukkan dikirim ke backend dan OpenAI untuk menghasilkan jawaban. Jangan masukkan materi sensitif tanpa memastikan kebijakan data dan akses yang sesuai.</div></div><div class="mvp-row-actions"><button class="mvp-btn mvp-run" id="mvpRun">▶ Jalankan misi</button><button class="mvp-btn mvp-alt" id="mvpClear">Bersihkan</button><span class="mvp-note" id="mvpEngineNote">Pemrosesan lokal. Mode OpenAI mengirim teks ke backend dan OpenAI; backend belum dikonfigurasi.</span></div><div id="mvpProgress" class="mvp-processing" hidden>Misi sedang diproses…<i></i></div>
+ </div>
+ <aside><div class="mission-panel"><h3>🤖 Tim yang bertugas</h3><p class="mission-sub">OpenAI siap dipilih jika backend dikonfigurasi; tim tetap label perutean, bukan agen otonom.</p><div class="mvp-team" id="mvpTeam"></div></div>
+  <div class="mission-panel" style="margin-top:14px"><h3>🏢 Kantor 3D · Status nyata</h3><p class="mission-sub">Scene di atas mengikuti riwayat misi browser ini: robot di stasiunnya, layar dinding menampilkan log, kamera dapat difokuskan.</p><div class="hud-row"><span>Mesin aktif</span><b id="hudEngine">Pemrosesan lokal</b></div><div class="hud-row"><span>Aktivitas</span><b id="hudStatus">Belum ada misi</b></div><div class="hud-row"><span>Agent terpilih</span><b id="hudSelected">—</b></div><label class="hud-check"><input type="checkbox" id="mvpFollow" checked><span>Kamera otomatis mengikuti agen yang sedang bekerja</span></label><div class="hud-btns"><button class="mvp-mini" data-focus="MAN DIRECTOR">Direktur</button><button class="mvp-mini" data-focus="PROGRAMMER">Programmer</button><button class="mvp-mini" data-focus="ANALYST">Analis</button><button class="mvp-mini" data-focus="CREATIVE">Kreatif</button><button class="mvp-mini" id="hudReset">Reset kamera</button></div></div>
+ <div class="mission-panel" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h3>▤ Riwayat misi</h3><p class="mission-sub" style="margin:3px 0 0">Tersimpan di browser ini.</p></div><button class="mvp-mini" id="mvpDeleteAll">Hapus riwayat</button></div><div id="mvpTasks" class="mvp-list"></div><div id="mvpResult" class="mvp-result" hidden></div></div>
+ </aside>
+</section>
+
+<footer>MAN AI OFFICE © 2026 | FASE 3 · Kantor 3D terhubung alur misi</footer>
 
 <script type="importmap">
 {
@@ -64,12 +102,19 @@ footer{text-align:center;color:#8099ad;padding:20px}
 </script>
   
 <script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {OrbitControls} from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
-
 const canvas=document.getElementById('scene');
+const CDN3D='https://cdn.jsdelivr.net/npm/three@0.170.0/';
+let THREE=null,OrbitControls=null;
+try{
+THREE=await import('three');
+OrbitControls=(await import(CDN3D+'examples/jsm/controls/OrbitControls.js')).OrbitControls;
+}catch(err){
+canvas.style.display='none';
+const box=document.getElementById('message');
+if(box)box.textContent='Tampilan 3D gagal dimuat — halaman butuh akses ke cdn.jsdelivr.net. Ruang misi dan riwayat tetap dapat dipakai.';
+window.MANOffice3D={ready:false,unavailable:true,agents:()=>[],setState:()=>false,board:()=>{},focus:()=>{},select:()=>{},follow:()=>false,info:()=>({webgl:false,agents:0}),screenPos:()=>null};
+}
+if(THREE&&OrbitControls){
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x071326);
 scene.fog=new THREE.Fog(0x071326,18,35);
@@ -136,91 +181,295 @@ for(let x=-7;x<=7;x+=2){
 cube(x,5.8,-6.7,.08,.08,.08,0x00ccff);
 }
 
-// Meja dan komputer
+// ===== Stasiun kerja, robot, dan layar aktivitas =====
+const STATE_COLOR={idle:0x00dfff,working:0xffc94d,done:0x39ffb0,error:0xff5f6d};
+const STATE_TEXT={idle:'SIAP',working:'BEKERJA',done:'SELESAI',error:'GAGAL'};
+const STATE_HEX={idle:'#00dfff',working:'#ffc94d',done:'#39ffb0',error:'#ff5f6d'};
+const colorOf=s=>STATE_COLOR[s]||STATE_COLOR.idle;
+
 function desk(x,z){
 cube(x,.8,z,2.2,.18,1,0x253d59);
-cube(x,.35,z, .12,.8,.12,0x6586a2);
-cube(x,.35,z, .12,.8,.12,0x6586a2);
-const screen=cube(x,1.45,z-.3,.85,.9,.12,0x06101d);
+[[-.95,-.38],[.95,-.38],[-.95,.38],[.95,.38]].forEach(p=>cube(x+p[0],.35,z+p[1],.12,.8,.12,0x6586a2));
+const screen=cube(x,1.45,z-.3,.85,.9,.06,0x06101d);
 screen.material=material(0x008cbd,0x004d75);
-cube(x,1.45,z-.22,.65,.65,.03,0x007fa8);
+cube(x,1.02,z+.05,.62,.05,.26,0x0e2338);
+return screen;
 }
-desk(-5,-3);
-desk(0,-3);
-desk(5,-3);
-desk(-3,2);
+
+const STATIONS=[
+{name:'MAN DIRECTOR',role:'Mengelola alur misi',color:0x1598c5,desk:[0,-3]},
+{name:'PROGRAMMER',role:'Integrasi model & API',color:0x168cbd,desk:[-5,-3]},
+{name:'ANALYST',role:'Ringkasan & ekstraksi',color:0x15a8a0,desk:[5,-3]},
+{name:'CREATIVE',role:'Draf konten',color:0x7770dc,desk:[-3,2]}
+];
+
+function roundRect(g,x,y,w,h,r){
+g.beginPath();
+g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);
+g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);
+g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();
+}
+function clipText(g,text,max){
+const s=String(text||'');
+return s.length<=max?s:s.slice(0,Math.max(1,max-1))+'…';
+}
+
+function labelSprite(){
+const c=document.createElement('canvas');c.width=512;c.height=150;
+const tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;
+const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+spr.scale.set(2.62,.77,1);
+return {c,tex,spr};
+}
+
+// Meja rapat tambahan di sisi kanan
 desk(3,2);
 
-// Robot
-const robots=[];
-function robot(x,z,color,name){
-const group=new THREE.Group();
-group.position.set(x,0,z);
-scene.add(group);
+// Rak server dengan LED berkedip
+const leds=[];
+function rack(x,z){
+cube(x,1.4,z,1.7,2.8,.9,0x0e2135);
+cube(x,2.9,z,1.8,.16,1,0x16334d);
+for(let r=0;r<6;r++)for(let c=0;c<3;c++){
+const m=new THREE.Mesh(new THREE.BoxGeometry(.12,.07,.03),new THREE.MeshBasicMaterial({color:0x00ffa8}));
+m.position.set(x-.45+c*.45,2.5-r*.36,z+.47);
+scene.add(m);leds.push({m,rate:.6+Math.random()*2.4,off:Math.random()*6});
+}
+}
+rack(7.6,-5.4);rack(7.6,-3.2);
 
-const bodyMat=material(color,0x003344);
+// Layar aktivitas pada dinding belakang
+const boardCanvas=document.createElement('canvas');boardCanvas.width=1024;boardCanvas.height=512;
+const boardTex=new THREE.CanvasTexture(boardCanvas);boardTex.minFilter=THREE.LinearFilter;boardTex.magFilter=THREE.LinearFilter;
+cube(0,4.02,-6.86,8.7,4.2,.16,0x0a1c2f);
+const board=new THREE.Mesh(new THREE.PlaneGeometry(8.3,3.95),new THREE.MeshBasicMaterial({map:boardTex}));
+board.position.set(0,4.02,-6.76);scene.add(board);
+let boardData={engine:'Pemrosesan lokal',counters:{working:0,done:0,error:0,total:0},log:[]};
+
+const robots=[],pickables=[];
+let moving=true,follow=true,camAnim=null,selectedAgent=null;
+
+function buildRobot(s){
+const dx=s.desk[0],dz=s.desk[1],screen=desk(dx,dz);
+const group=new THREE.Group();
+group.position.set(dx,0,dz-1.25);
+group.userData.agent=s.name;
+scene.add(group);pickables.push(group);
+
+const bodyMat=material(s.color,0x003344);
 const dark=material(0x142b44);
-const glow=material(0x00dfff,0x00aaff);
+const glow=material(colorOf('idle'),0x0088aa);
 
 function part(geo,mat,px,py,pz){
-const m=new THREE.Mesh(geo,mat);
-m.position.set(px,py,pz);
-m.castShadow=true;
-group.add(m);
-return m;
+const m=new THREE.Mesh(geo,mat);m.position.set(px,py,pz);m.castShadow=true;group.add(m);return m;
 }
-
 part(new THREE.CylinderGeometry(.32,.4,.8,16),bodyMat,0,1.15,0);
 const head=part(new THREE.SphereGeometry(.34,20,16),dark,0,1.85,0);
-part(new THREE.BoxGeometry(.42,.09,.05),glow,0,1.88,.3);
-
+const visor=part(new THREE.BoxGeometry(.42,.09,.05),material(0x00dfff,0x00aaff),0,1.88,.3);
 const armL=part(new THREE.CylinderGeometry(.09,.09,.65),bodyMat,-.45,1.25,0);
 const armR=part(new THREE.CylinderGeometry(.09,.09,.65),bodyMat,.45,1.25,0);
-armL.rotation.z=-.4;
-armR.rotation.z=.4;
-
+armL.rotation.z=-.4;armR.rotation.z=.4;
 part(new THREE.CylinderGeometry(.13,.16,.55),dark,-.2,.45,0);
 part(new THREE.CylinderGeometry(.13,.16,.55),dark,.2,.45,0);
-
 const ring=part(new THREE.TorusGeometry(.43,.025,8,32),glow,0,.9,0);
 ring.rotation.x=Math.PI/2;
 
-robots.push({group,head,armL,armR,name,phase:Math.random()*6});
+const pad=new THREE.Mesh(new THREE.CircleGeometry(.9,32),new THREE.MeshBasicMaterial({color:colorOf('idle'),transparent:true,opacity:.18}));
+pad.rotation.x=-Math.PI/2;pad.position.set(dx,.04,dz-1.25);scene.add(pad);
+
+const sparks=[];
+for(let i=0;i<3;i++){
+const m=new THREE.Mesh(new THREE.BoxGeometry(.11,.11,.11),new THREE.MeshBasicMaterial({color:colorOf('working'),transparent:true,opacity:0}));
+m.position.set(dx+(i-1)*.26,2.2,dz-1.25);scene.add(m);sparks.push(m);
 }
 
-robot(0,4,0x1598c5,'MAN DIRECTOR');
-robot(-5,-1,0x168cbd,'PROGRAMMER');
-robot(0,-1,0x15a8a0,'ANALYST');
-robot(5,-1,0x7770dc,'CREATIVE');
+const L=labelSprite();L.spr.position.set(dx,2.74,dz-1.25);scene.add(L.spr);
 
-let moving=true;
+robots.push({name:s.name,role:s.role,home:[dx,0,dz-1.25],group,head,visor,armL,armR,ring,glow,bodyMat,screen,pad,sparks,label:L,state:'idle',task:'',phase:Math.random()*6,burst:0});
+}
+STATIONS.forEach(buildRobot);
+
+function fitText(g,text,maxW,font){
+let t=String(text==null?'':text);
+g.font=font;
+if(g.measureText(t).width<=maxW)return t;
+while(t.length>1&&g.measureText(t+'…').width>maxW)t=t.slice(0,-1);
+return t+'…';
+}
+function drawLabel(r){
+const c=r.label.c,g=c.getContext('2d');
+g.clearRect(0,0,c.width,c.height);
+const col=STATE_HEX[r.state]||STATE_HEX.idle;
+const full=(r.state==='working')||(r.name===selectedAgent);
+r.labelMode=(r.state==='idle'&&r.name!==selectedAgent)?'hidden':(full?'full':'compact');
+r.label.spr.visible=r.labelMode!=='hidden';
+if(r.labelMode==='hidden'){r.label.tex.needsUpdate=true;return;}
+if(r.labelMode==='compact'){
+r.label.spr.scale.set(1.95,.44,1);r.label.spr.position.y=2.62;
+g.fillStyle='rgba(5,18,32,.9)';roundRect(g,5,44,502,62,16);g.fill();
+g.strokeStyle=col;g.lineWidth=4;roundRect(g,5,44,502,62,16);g.stroke();
+g.fillStyle='#eaf6ff';g.font='bold 34px Arial';g.fillText(fitText(g,r.name,300,'bold 34px Arial'),22,88);
+g.fillStyle=col;g.font='bold 30px Arial';g.textAlign='right';g.fillText(STATE_TEXT[r.state]||'SIAP',486,88);g.textAlign='left';
+r.label.tex.needsUpdate=true;return;
+}
+r.label.spr.scale.set(2.62,.77,1);r.label.spr.position.y=2.74;
+g.fillStyle='rgba(5,18,32,.9)';roundRect(g,5,5,502,140,20);g.fill();
+g.strokeStyle=col;g.lineWidth=4;roundRect(g,5,5,502,140,20);g.stroke();
+g.fillStyle='#eaf6ff';g.fillText(fitText(g,r.name,460,'bold 42px Arial'),24,56);
+g.font='bold 42px Arial';
+g.fillStyle=col;g.font='bold 27px Arial';g.fillText(STATE_TEXT[r.state]||'SIAP',24,94);
+g.fillStyle='#9fc0da';
+g.fillText(fitText(g,r.role,460,'25px Arial'),24,128);
+if(r.task){g.fillStyle='#d9ecfa';g.fillText(fitText(g,'"'+r.task+'"',250,'23px Arial'),232,92);}
+r.label.tex.needsUpdate=true;
+}
+
+function drawBoard(){
+const g=boardCanvas.getContext('2d');
+g.fillStyle='#050f1d';g.fillRect(0,0,1024,512);
+g.strokeStyle='#12405c';g.lineWidth=6;g.strokeRect(4,4,1016,504);
+g.fillStyle='#00e5ff';g.font='bold 46px Arial';g.fillText('MAN AI OFFICE — AKTIVITAS KANTOR',30,66);
+g.fillStyle='#a9cbe4';g.font='27px Arial';g.fillText('Mesin: '+clipText(g,boardData.engine||'-',40),30,102);
+const c=boardData.counters||{};
+[['BEKERJA',c.working||0,'#ffc94d'],['SELESAI',c.done||0,'#39ffb0'],['GAGAL',c.error||0,'#ff5f6d'],['TOTAL MISI',c.total||0,'#7fd8ff']]
+.forEach((cell,i)=>{
+const x=30+i*232;
+g.fillStyle='#0a1e31';roundRect(g,x,120,214,86,12);g.fill();
+g.strokeStyle='#1b405c';g.lineWidth=3;roundRect(g,x,120,214,86,12);g.stroke();
+g.fillStyle=cell[2];g.font='bold 44px Arial';g.fillText(String(cell[1]),x+16,176);
+g.fillStyle='#9fc0da';g.font='21px Arial';g.fillText(cell[0],x+16,200);
+});
+g.fillStyle='#6f8ea6';g.font='bold 22px Arial';
+g.fillText('AGEN',34,246);g.fillText('KEADAAN',250,246);g.fillText('MISI TERAKHIR',420,246);
+g.fillStyle='#12324a';g.fillRect(30,254,640,1);
+robots.forEach((r,i)=>{
+const y=290+i*44;
+g.fillStyle=STATE_HEX[r.state];g.beginPath();g.arc(46,y-9,9,0,Math.PI*2);g.fill();
+g.fillStyle='#e6f4ff';g.font='bold 24px Arial';g.fillText(clipText(g,r.name,16),68,y);
+g.fillStyle=STATE_HEX[r.state];g.font='23px Arial';g.fillText(STATE_TEXT[r.state],250,y);
+g.fillStyle='#93b4cb';g.font='22px Arial';g.fillText(clipText(g,r.task||r.role,34),420,y);
+});
+g.fillStyle='#6f8ea6';g.font='bold 22px Arial';g.fillText('LOG MISI',706,246);
+g.fillStyle='#12324a';g.fillRect(700,254,294,1);
+(boardData.log||[]).slice(0,6).forEach((line,i)=>{
+g.fillStyle='#a8c6dc';g.font='20px Arial';g.fillText(clipText(g,line,32),706,288+i*34);
+});
+if(!(boardData.log||[]).length){g.fillStyle='#5f7d94';g.font='20px Arial';g.fillText('Belum ada misi dijalankan.',706,288);}
+g.fillStyle='#4f6f88';g.font='19px Arial';g.fillText('Data riwayat berasal dari browser ini — bukan agen otonom.',30,492);
+boardTex.needsUpdate=true;
+}
+robots.forEach(drawLabel);drawBoard();
+
+// ===== Kamera: fokus, ikuti, dan reset =====
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function flyTo(px,py,pz,tx,ty,tz,dur){
+if(![px,py,pz,tx,ty,tz].every(Number.isFinite))return;
+camAnim={p0:camera.position.clone(),p1:new THREE.Vector3(px,py,pz),t0:controls.target.clone(),t1:new THREE.Vector3(tx,ty,tz),start:performance.now(),dur:dur||850};
+}
+function focusAgent(name){
+const r=robots.find(x=>x.name===name);if(!r)return;
+robots.forEach(drawLabel);
+const [x,,z]=r.home;
+flyTo(x+2.9,3.1,z+4.2,x,1.5,z);
+selectedAgent=name;drawBoard();
+}
+window.resetCamera=()=>{camAnim=null;flyTo(11,10,14,0,1,0);document.getElementById('message').textContent='Kamera kantor ditampilkan.';};
 window.toggleAnimation=()=>{
 moving=!moving;
-document.getElementById('message').textContent=
-moving?'Gerakan robot aktif.':'Gerakan robot dihentikan.';
+document.getElementById('message').textContent=moving?'Gerakan robot aktif.':'Gerakan robot dihentikan (status misi tetap diperbarui).';
 };
 
-window.resetCamera=()=>{
-camera.position.set(11,10,14);
-controls.target.set(0,1,0);
-controls.update();
-};
+// Klik robot = pilih agen
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let press=null;
+canvas.addEventListener('pointerdown',e=>{press={x:e.clientX,y:e.clientY};camAnim=null;},{passive:true});
+canvas.addEventListener('pointerup',e=>{
+if(!press)return;
+const moved=Math.hypot(e.clientX-press.x,e.clientY-press.y);press=null;
+if(moved>9)return;
+const rect=canvas.getBoundingClientRect();
+ptr.x=((e.clientX-rect.left)/rect.width)*2-1;
+ptr.y=-((e.clientY-rect.top)/rect.height)*2+1;
+ray.setFromCamera(ptr,camera);
+const hit=ray.intersectObjects(pickables,true)[0];
+if(!hit)return;
+let o=hit.object;while(o&&o.userData.agent===undefined)o=o.parent;
+if(!o)return;
+selectedAgent=o.userData.agent;
+focusAgent(selectedAgent);
+window.dispatchEvent(new CustomEvent('manoffice:select',{detail:{name:selectedAgent}}));
+});
 
+const tmpColor=new THREE.Color();
 function animate(time){
 requestAnimationFrame(animate);
-if(moving){
-robots.forEach((r,i)=>{
-const t=time*.001+r.phase;
-r.group.position.y=.06+Math.sin(t*2)*.06;
-r.head.rotation.y=Math.sin(t)*.25;
-r.armL.rotation.z=-.4+Math.sin(t*3)*.15;
-r.armR.rotation.z=.4-Math.sin(t*3)*.15;
-});
+const t=time*.001;
+if(camAnim){
+const k=Math.min(1,(performance.now()-camAnim.start)/camAnim.dur),e=ease(k);
+camera.position.lerpVectors(camAnim.p0,camAnim.p1,e);
+controls.target.lerpVectors(camAnim.t0,camAnim.t1,e);
+if(k>=1)camAnim=null;
 }
+robots.forEach(r=>{
+const working=r.state==='working';
+const speed=working?2.4:1;
+const ph=t*speed+r.phase;
+if(moving){
+r.group.position.y=.06+Math.sin(ph*2)*.05;
+r.head.rotation.y=Math.sin(ph*.8)*.22;
+const amp=working?.34:.14;
+r.armL.rotation.z=-.4+Math.sin(ph*(working?8:3))*amp;
+r.armR.rotation.z=.4-Math.sin(ph*(working?8:3)+.8)*amp;
+r.ring.rotation.z=t*(working?2.4:.6);
+}
+tmpColor.setHex(colorOf(r.state));
+r.glow.color.lerp(tmpColor,.09);
+r.glow.emissive.lerp(tmpColor,.09);
+r.pad.material.color.lerp(tmpColor,.09);
+const pulse=working?.16+.12*Math.sin(t*6):(r.name===selectedAgent?.2:.08);
+r.pad.material.opacity=pulse;
+tmpColor.setHex(working?colorOf('working'):colorOf(r.state));
+r.screen.material.emissive.lerp(tmpColor,working?.25:.06);
+r.burst=Math.max(0,r.burst-.02);
+const pop=1+r.burst*.5;
+r.ring.scale.set(pop,pop,pop);
+r.sparks.forEach((m,i)=>{
+if(!working){m.material.opacity=Math.max(0,m.material.opacity-.05);return;}
+const cycle=(t*.9+i*.33)%1;
+m.position.y=2.15+cycle*.95;
+m.material.opacity=.85*(1-cycle);
+m.rotation.y=t*3+i;
+});
+});
+leds.forEach(l=>{l.m.visible=Math.sin(t*l.rate+l.off)>-.2;});
 controls.update();
 renderer.render(scene,camera);
 }
 animate(0);
+
+// ===== Jembatan ke antarmuka misi =====
+window.MANOffice3D={
+ready:true,
+agents:()=>robots.map(r=>({name:r.name,role:r.role,state:r.state,task:r.task,label:r.labelMode})),
+setState(name,state,info){
+const r=robots.find(x=>x.name===name);if(!r)return false;
+if(!STATE_COLOR[state])state='idle';
+const changed=r.state!==state||(info&&info.task&&info.task!==r.task);
+r.state=state;
+if(info&&typeof info.task==='string')r.task=info.task;
+if(info&&typeof info.role==='string')r.role=info.role;
+if(changed){drawLabel(r);if(state==='done'||state==='error')r.burst=1;}
+if(follow&&state==='working')focusAgent(name);
+drawBoard();
+return true;
+},
+board(data){boardData=Object.assign({},boardData,data||{});drawBoard();},
+focus(name){focusAgent(name);},
+select(name){selectedAgent=name;robots.forEach(drawLabel);drawBoard();return true;},
+follow(v){follow=!!v;return follow;},
+info:()=>({agents:robots.length,follow,selected:selectedAgent,cam:camera.position.toArray(),target:controls.target.toArray(),drawCalls:renderer.info.render.calls,tris:renderer.info.render.triangles}),screenPos(name){const r=robots.find(x=>x.name===name);if(!r)return null;const v=new THREE.Vector3(r.home[0],1.6,r.home[2]).project(camera);const b=canvas.getBoundingClientRect();return {x:b.left+(v.x*.5+.5)*b.width,y:b.top+(-v.y*.5+.5)*b.height}}
+};
+window.dispatchEvent(new Event('manoffice3d:ready'));
 
 function resize(){
 const w=canvas.clientWidth;
@@ -230,6 +479,50 @@ camera.updateProjectionMatrix();
 renderer.setSize(w,h);
 }
 new ResizeObserver(resize).observe(canvas);
+}
 </script>
+
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),KEY='man-ai-office-mvp-v1';let jobs=[];try{jobs=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}let selected=null,busy=false;const save=()=>localStorage.setItem(KEY,JSON.stringify(jobs));const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const date=d=>new Date(d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});const stops=new Set('yang dan di ke dari untuk pada ini itu dengan dalam atau adalah akan dapat sebagai juga tidak oleh agar karena jika sudah belum saat lebih sangat kami saya anda mereka kita'.split(' '));const words=t=>(t.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);const sentences=t=>t.replace(/\s+/g,' ').match(/[^.!?\n]+[.!?]?/g)?.map(x=>x.trim()).filter(Boolean)||[];
+const AGENT_META={'MAN DIRECTOR':{icon:'👑',role:'Mengelola alur misi'},'PROGRAMMER':{icon:'💻',role:'Integrasi model & API'},'ANALYST':{icon:'📊',role:'Ringkasan & ekstraksi'},'CREATIVE':{icon:'🎨',role:'Draf konten'}};
+const STATE_NAME={idle:'Siap',working:'Bekerja',done:'Selesai',error:'Gagal'};
+const agentOf=j=>j.agent||(/PROGRAMMER/i.test(j.owner||'')?'PROGRAMMER':/ANALYST/i.test(j.owner||'')?'ANALYST':/CREATIVE/i.test(j.owner||'')?'CREATIVE':'MAN DIRECTOR');
+const office=()=>window.MANOffice3D&&window.MANOffice3D.ready?window.MANOffice3D:null;
+const badgeClass=s=>s==='Diproses'?'working':s==='Selesai'?'done':s==='Gagal'?'error':'';
+const stateOf=j=>!j?'idle':j.status==='Diproses'?'working':j.status==='Selesai'?'done':j.status==='Gagal'?'error':'idle';
+const jobFor=n=>jobs.filter(j=>agentOf(j)===n).sort((a,b)=>b.created-a.created)[0]||null;
+function counters(){const c={working:0,done:0,error:0,total:jobs.length};jobs.forEach(j=>{if(j.status==='Diproses')c.working++;else if(j.status==='Selesai')c.done++;else if(j.status==='Gagal')c.error++});return c}
+function logLines(){return jobs.slice().sort((a,b)=>b.created-a.created).slice(0,6).map(j=>new Date(j.created).toLocaleTimeString('id-ID')+' · '+agentOf(j).split(' ')[0]+' · '+(j.status==='Diproses'?'memproses':j.status==='Selesai'?'selesai':'gagal')+' · '+(j.modeLabel||''))}
+function pickAgent(n){const sel=$('mvpOwner');if(sel&&AGENT_META[n])sel.value=n;const box=$('hudSelected');if(box)box.textContent=n;const o=office();if(o){o.focus(n);o.select(n)}}
+function renderTeam(){const box=$('mvpTeam');if(!box)return;box.innerHTML=Object.keys(AGENT_META).map(n=>{const j=jobFor(n),st=stateOf(j),m=AGENT_META[n];return `<div class="agent-card ${st}"><b>${m.icon} ${n}</b><small>${esc(m.role)}</small><span class="agent-state ${st}">● ${STATE_NAME[st]}</span><p class="agent-task">${j?esc(String(j.mission||'(tanpa judul)').slice(0,58)):'Belum ditugasi pada riwayat ini.'}</p><button class="mvp-mini" data-focus="${n}">Fokus 3D</button></div>`}).join('');box.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>pickAgent(b.dataset.focus))}
+function sync3D(){const c=counters(),names=Object.keys(AGENT_META);
+const roster=$('officeRoster');if(roster)roster.textContent=c.working?c.working+' BEKERJA · '+names.length+' AGEN':c.total?c.done+' SELESAI · '+names.length+' AGEN':names.length+' SIAP';
+document.querySelectorAll('[data-live]').forEach(el=>{const st=stateOf(jobFor(el.dataset.live));el.textContent='● '+(STATE_NAME[st]||'Siap');el.className=st==='working'?'busy':st==='error'?'fail':'online'});
+const hud=$('hudStatus');if(hud)hud.textContent=c.working?c.working+' agen sedang memproses':c.total?'Idle · '+c.done+' selesai, '+c.error+' gagal':'Belum ada misi dijalankan';
+const eng=$('hudEngine');if(eng)eng.textContent=$('mvpEngine').value==='openai'?'OpenAI · GPT-4.1 mini':'Pemrosesan lokal';
+renderTeam();
+const o=office();if(!o)return;
+names.forEach(n=>{const j=jobFor(n);o.setState(n,stateOf(j),{task:j?String(j.mission||'').slice(0,64):''})});
+o.board({engine:$('mvpEngine').value==='openai'?'OpenAI · GPT-4.1 mini':'Pemrosesan lokal (browser)',counters:c,log:logLines()})}
+function bind3D(){window.addEventListener('manoffice3d:ready',()=>{const f=$('mvpFollow');if(f&&office())office().follow(f.checked);sync3D()});
+window.addEventListener('manoffice:select',e=>{const n=e.detail&&e.detail.name;if(!AGENT_META[n])return;const sel=$('mvpOwner');if(sel)sel.value=n;const box=$('hudSelected');if(box)box.textContent=n;sync3D()});
+const f=$('mvpFollow');if(f)f.onchange=e=>{const o=office();if(o)o.follow(e.target.checked)};
+const rb=$('hudReset');if(rb)rb.onclick=()=>{if(window.resetCamera)window.resetCamera();const box=$('hudSelected');if(box)box.textContent='—'};
+document.querySelectorAll('.hud-btns [data-focus]').forEach(b=>b.onclick=()=>pickAgent(b.dataset.focus))}
+
+function summary(t){let ss=sentences(t);if(!ss.length)return'Konten kosong.';let f={};words(t).forEach(w=>{if(w.length>2&&!stops.has(w))f[w]=(f[w]||0)+1});let best=ss.map((s,i)=>({s,i,score:words(s).reduce((a,w)=>a+(f[w]||0),0)/Math.max(4,words(s).length)})).sort((a,b)=>b.score-a.score).slice(0,Math.min(5,Math.max(2,Math.ceil(ss.length*.22)))).sort((a,b)=>a.i-b.i);return'Ringkasan otomatis berbasis kata kunci (bukan pemahaman model):\n\n'+best.map(x=>'• '+x.s).join('\n')+'\n\nCatatan: periksa kembali konteks dan akurasi.'}
+function extract(t){let found=sentences(t).filter(s=>/\b(harus|perlu|akan|tindak lanjuti|tindaklanjuti|putuskan|keputusan|setuju|deadline|tenggat|target|jadwalkan|kirim|buat|hubungi|siapkan|review|follow.?up|must|should|will|decide|decision|action|deadline|todo)\b/i.test(s));return'Kandidat tindakan/keputusan (pencocokan kata):\n\n'+(found.length?found.map(s=>'□ '+s).join('\n'):'Tidak ditemukan kalimat yang cocok dengan kata pemicu. Bukan berarti tidak ada tindakan.')+'\n\nValidasi manusia diperlukan; pemilik/tenggat tidak disimpulkan.'}
+function analyze(t){let w=words(t),ss=sentences(t),ps=t.split(/\n\s*\n/).filter(x=>x.trim()),f={};w.forEach(x=>{if(x.length>2&&!stops.has(x))f[x]=(f[x]||0)+1});let top=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,8);return`ANALISIS STRUKTUR LOKAL\n\nPanjang: ${t.length} karakter\nKata terdeteksi: ${w.length}\nKalimat: ${ss.length}\nParagraf: ${ps.length}\n\nKata yang sering muncul:\n${top.map(([x,n])=>`• ${x} (${n}×)`).join('\n')||'• Belum ada'}\n\nKalimat awal:\n${ss.slice(0,3).map(x=>'• '+x).join('\n')||'• Tidak tersedia'}\n\nStatistik ini bukan penilaian makna atau fakta.`}
+const API_BASE_URL=window.MAN_OFFICE_API_BASE||''; // Default same-origin: frontend dan backend harus disajikan oleh server Node yang sama.
+async function process(j,accessCode){if(j.engine==='openai'){const headers={'Content-Type':'application/json'};if(accessCode)headers.Authorization='Bearer '+accessCode;let response;try{response=await fetch(API_BASE_URL+'/api/mission',{method:'POST',headers,body:JSON.stringify({mission:j.mission,content:j.content,mode:j.mode}),credentials:'same-origin'})}catch{return 'Tidak dapat menghubungi backend. Jalankan aplikasi melalui server yang memiliki endpoint /api/mission; membuka file HTML langsung tidak cukup.'}let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||('Backend mengembalikan HTTP '+response.status));if(typeof data.result!=='string'||!data.result.trim())throw new Error('Backend tidak mengembalikan hasil teks yang valid.');return data.result}let t=j.content.trim();if(!t)return`Misi: ${j.mission}\n\nBelum ada konten sumber. Belum ada tindakan eksternal atau hasil berbasis sumber yang dijalankan.`;if(j.mode==='summary')return summary(t);if(j.mode==='actions')return extract(t);if(j.mode==='analyze')return analyze(t);return'DRAF AWAL — tinjau sebelum dipakai\n\nMisi: '+j.mission+'\n\nBerdasarkan materi:\n'+summary(t)+'\n\nLangkah untuk ditinjau:\n• Periksa kesesuaian dengan misi.\n• Tambahkan detail yang hilang.\n• Setujui atau revisi sebelum dibagikan.'}
+function render(){let box=$('mvpTasks');if(!jobs.length){box.innerHTML='<div class="mvp-empty">Belum ada misi.</div>';return}box.innerHTML=jobs.slice().sort((a,b)=>b.created-a.created).map(j=>`<div class="mvp-task ${j.id===selected?'active':''}" data-id="${j.id}"><div style="display:flex;justify-content:space-between;gap:6px"><div class="mvp-task-title">${esc(j.mission||j.modeLabel)}</div><span class="mvp-badge ${badgeClass(j.status)}">${esc(j.status)}</span></div><div class="mvp-task-meta"><span>${esc(j.owner)} · ${esc(j.modeLabel)} · ${j.engine==='openai'?'OpenAI':'lokal'}</span><span>${date(j.created)}</span></div></div>`).join('');box.querySelectorAll('.mvp-task').forEach(x=>x.onclick=()=>show(x.dataset.id))}
+function show(id){selected=id;render();let pane=$('mvpResult'),j=jobs.find(x=>x.id===id);if(!j){pane.hidden=true;return}const o3d=office();if(o3d)o3d.select(agentOf(j));pane.hidden=false;pane.innerHTML=j.status==='Selesai'?`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b>Hasil untuk ditinjau</b><div><button class="mvp-mini" id="mvpCopy">Salin</button> <button class="mvp-mini" id="mvpDownload">Unduh</button></div></div><div class="mvp-help">${date(j.finished)} · edit hasil di bawah</div><textarea id="mvpReview" style="width:100%;min-height:150px;margin-top:8px;background:#081522;color:#e8f2ff;border:1px solid #25435d;border-radius:9px;padding:10px;font:12px/1.5 ui-monospace,monospace">${esc(j.result)}</textarea><button class="mvp-mini" id="mvpSave">Simpan revisi</button> <button class="mvp-mini" id="mvpRemove">Hapus misi</button>`:`<b>${esc(j.status)}</b><pre>${esc(j.error||'Misi sedang diproses')}</pre>`;if(j.status==='Selesai'){$('mvpCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('mvpReview').value);$('mvpCopy').textContent='Tersalin'}catch{alert('Pilih teks hasil lalu salin secara manual.')}};$('mvpDownload').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('mvpReview').value],{type:'text/plain;charset=utf-8'}));a.download='hasil-misi-man-office.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)};$('mvpSave').onclick=()=>{j.result=$('mvpReview').value;save();$('mvpSave').textContent='Tersimpan'};$('mvpRemove').onclick=()=>{jobs=jobs.filter(x=>x.id!==j.id);selected=null;save();render();show(null);sync3D()}}}
+$('mvpEngine').onchange=async()=>{const ai=$('mvpEngine').value==='openai';$('mvpOpenAISettings').classList.toggle('visible',ai);$('mvpRun').textContent=ai?'▶ Jalankan via GPT-4.1 mini':'▶ Jalankan misi';$('mvpEngineNote').textContent=ai?'Memeriksa konfigurasi backend…':'Pemrosesan lokal di browser; tidak ada panggilan AI.';if(ai){try{const r=await fetch(API_BASE_URL+'/api/health',{credentials:'same-origin'});const h=await r.json();$('mvpEngineNote').textContent=r.ok&&h.configured?'Backend siap; konten misi dikirim ke OpenAI.':'Backend tersedia tetapi belum memiliki rahasia yang diperlukan.'}catch{$('mvpEngineNote').textContent='Backend belum tersedia pada origin ini. Mode AI memerlukan server Node atau backend yang terhubung.'}}sync3D();};
+$('mvpFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){alert('Ukuran berkas melebihi 2 MB.');e.target.value='';return}try{$('mvpContent').value=await f.text();$('mvpFileName').textContent=`Dimuat: ${f.name} (${f.size} byte)`}catch{alert('Berkas tidak terbaca sebagai teks.')}};
+$('mvpRun').onclick=()=>{if(busy)return;let mission=$('mvpMission').value.trim(),content=$('mvpContent').value.trim();if(!mission){alert('Tuliskan instruksi misi terlebih dahulu.');return}if(!content&&!confirm('Konten kosong; tidak ada materi untuk diproses. Lanjutkan?'))return;let labels={summary:'Ringkas',actions:'Ekstrak tindakan',draft:'Draf awal',analyze:'Analisis struktur'};let engine=$('mvpEngine').value;const accessCode=engine==='openai'?$('mvpAccessCode').value.trim():'';if(engine==='openai')$('mvpAccessCode').value='';let j={id:Date.now()+'-'+Math.random().toString(16).slice(2),mission,content,mode:$('mvpMode').value,modeLabel:labels[$('mvpMode').value],engine,owner:$('mvpOwner').value,agent:$('mvpOwner').value,status:'Diproses',created:Date.now()};jobs.push(j);selected=j.id;busy=true;$('mvpRun').disabled=true;$('mvpProgress').hidden=false;$('mvpProgress').firstChild.textContent=engine==='openai'?'Mengirim misi ke GPT-4.1 mini…':'Misi sedang diproses…';save();render();show(j.id);sync3D();setTimeout(async()=>{try{j.result=await process(j,accessCode);j.finished=Date.now();j.status='Selesai'}catch(error){j.status='Gagal';j.error=error.message||'Pemrosesan gagal.'}busy=false;$('mvpRun').disabled=false;$('mvpProgress').hidden=true;save();show(j.id);sync3D()},50)};
+$('mvpClear').onclick=()=>{$('mvpMission').value='';$('mvpAccessCode').value='';$('mvpContent').value='';$('mvpFile').value='';$('mvpFileName').textContent='Berkas opsional. Konten tidak diunggah ke server.'};$('mvpDeleteAll').onclick=()=>{if(confirm('Hapus semua riwayat dari browser ini?')){jobs=[];selected=null;save();render();show(null);sync3D()}};render();if(jobs.length)show(jobs.slice().sort((a,b)=>b.created-a.created)[0].id);bind3D();sync3D()
+})();
+</script>
+
 </body>
 </html>
