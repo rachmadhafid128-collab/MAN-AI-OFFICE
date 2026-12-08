@@ -2,9 +2,10 @@
   "name": "man-ai-office",
   "version": "0.2.0",
   "private": true,
-  "description": "MVP MAN AI Office dengan backend OpenAI Responses API",
+  "description": "MAN AI Office: kantor 3D + ruang misi dengan backend Google Gemini (opsional OpenAI)",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "models": "node list-models.js"
   },
   "engines": {
     "node": ">=20"

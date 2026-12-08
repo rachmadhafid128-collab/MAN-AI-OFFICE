@@ -5,9 +5,46 @@ MVP ruang misi untuk halaman kantor 3D. Berkas teks bisa ditempel/diunggah, hasi
 ## Mode pemrosesan
 
 - **Lokal:** berjalan di browser, tanpa panggilan model.
-- **OpenAI — GPT-4.1 mini:** halaman mengirim instruksi dan materi ke endpoint same-origin `/api/mission`; `server.js` memanggil OpenAI Responses API. Kunci OpenAI hanya dibaca oleh backend dari `OPENAI_API_KEY` dan tidak dikirim ke browser.
+- **Google Gemini (bawaan):** halaman mengirim instruksi dan materi ke `/api/mission`; `server.js` memanggil REST `generateContent` Gemini. Kunci hanya dibaca backend dari `GEMINI_API_KEY` dan tidak pernah dikirim ke browser.
+- **OpenAI — GPT-4.1 mini (opsional, jalur lama):** masih tersedia bila `OPENAI_API_KEY` diisi dan `MISSION_PROVIDER=openai` (atau permintaan memakai `provider:"openai"`).
 
-**Peringatan model:** dokumentasi model OpenAI saat diperiksa mencantumkan `gpt-4.1-mini` sebagai deprecated. Integrasi sengaja memakai ID pilihan pengguna ini; ketersediaannya harus diuji di akun API, dan OpenAI dapat menghentikannya. Tidak ada fallback otomatis ke model lain.
+**Peringatan model lama:** dokumentasi OpenAI saat diperiksa mencantumkan `gpt-4.1-mini` sebagai deprecated. Jalur itu dibiarkan hanya karena permintaan pengguna; ketersediaan harus diuji di akun API dan tidak ada fallback otomatis.
+
+## Konfigurasi Gemini
+
+`server.js` memakai endpoint resmi `https://generativelanguage.googleapis.com/v1beta/models/<model>:generateContent` dengan header `x-goog-api-key`. Model default `gemini-3.5-flash-lite` (varian Flash-Lite: biaya/latensi terendah, cocok untuk ringkas, ekstrak tindakan, draf, dan analisis). Ganti lewat `GEMINI_MODEL`.
+
+Untuk melihat model yang benar-benar bisa dipanggil kunci-mu (angka resmi, bukan tebakan):
+
+```sh
+GEMINI_API_KEY='…' npm run models
+```
+
+Variabel yang dibaca server:
+
+| Variabel | Wajib | Catatan |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | ya | dibuat di Google AI Studio (aistudio.google.com/apikey); kunci baru sejak 28 Mei 2026 berupa *authorization key* yang terikat akun |
+| `APP_ACCESS_TOKEN` | ya | kode akses sederhana untuk halaman; bukan API key |
+| `GEMINI_MODEL` | tidak | default `gemini-3.5-flash-lite` |
+| `ALLOWED_ORIGINS` | tidak | wajib diisi bila frontend GitHub Pages memanggil backend di host lain (dipisah koma) |
+| `RATE_LIMIT_PER_MINUTE` | tidak | default 10 permintaan/menit per alamat IP |
+| `MAX_OUTPUT_TOKENS` | tidak | default 3000 |
+| `GEMINI_API_URL` | tidak | hanya untuk uji mock/local |
+
+Catatan kuota: halaman rate limit resmi Google mengarahkan pengguna ke dashboard AI Studio untuk melihat batas aktif, dan menyatakan batas dapat berubah; angka per model tidak lagi diterbitkan sebagai tabel statis. Batas dihitung **per project**, bukan per kunci, dan kuota harian direset tengah malam waktu Pasifik. Melewati RPM/TPM/RPD menghasilkan `429 RESOURCE_EXHAUSTED`, yang sudah dipetakan ke pesan "Batas kuota Gemini tercapai".
+
+Catatan kebijakan data: pada **tier gratis**, Google dapat memakai prompt dan respons untuk meningkatkan produknya (termasuk peninjauan manusia). Pada **layanan berbayar** data tidak dipakai untuk peningkatan produk, dan untuk pengguna di EEA/Swiss/Inggris Raya ketentuan layanan berbayar berlaku termasuk saat memakai kuota gratis. Jangan mengirim materi sensitif lewat tier gratis.
+
+Menjalankan lokal:
+
+```sh
+export GEMINI_API_KEY='nilai dari pengelola rahasia'
+export APP_ACCESS_TOKEN='kode akses acak khusus aplikasi'
+npm start
+```
+
+Buka `http://localhost:3000`, pilih mesin **Google Gemini · Flash**, lalu isi **kode akses backend**. Kolom itu bukan API key; nilainya tidak disimpan di riwayat maupun log server.
 
 ## Menjalankan lokal
 
@@ -41,9 +78,11 @@ Jika Three.js tidak dapat diunduh dari CDN (misalnya jaringan memblokir `cdn.jsd
 
 Catatan: robot adalah visualisasi status, bukan agen otonom. Penugasan agen berasal dari pilihan pada formulir misi dan riwayat browser.
 
-## GitHub Pages
+## GitHub Pages + backend terpisah
 
-GitHub Pages hanya menyajikan file statis, jadi `server.js` tidak akan berjalan di sana. Untuk mode OpenAI, jalankan seluruh proyek pada host Node.js yang mendukung server ini, atau siapkan backend terpisah dan konfigurasi deployment frontend agar memanggil origin backend. Jangan pernah memasukkan `OPENAI_API_KEY` ke HTML, JavaScript frontend, atau Git. Tidak ada deployment yang dilakukan oleh perubahan ini.
+GitHub Pages hanya menyajikan file statis, jadi `server.js` tidak berjalan di sana. Halaman kini punya kolom **URL backend** di panel misi: isi dengan origin backend (mis. `https://man-ai-office.onrender.com`), nilai itu disimpan di localStorage browser, lalu origin yang sama harus diizinkan lewat `ALLOWED_ORIGINS` di server (CORS + preflight sudah ditangani `server.js`). Tanpa kolom ini, halaman memakai origin-nya sendiri (same-origin).
+
+Host Node yang dipilih: **Render (Free tier)** — konfigurasi siap pakai ada di `render.yaml` dan panduan langkah demi langkah (termasuk daftar Environment Variables dan cara mengisi kolom URL backend) ada di `RENDER.md`. Perbandingan host gratis lainnya tetap tersedia di `DEPLOYMENT-GEMINI.md`. Jangan pernah memasukkan `GEMINI_API_KEY` (atau kunci apa pun) ke HTML, JavaScript frontend, atau Git. Perubahan ini tidak melakukan deployment apa pun.
 
 ## Menjalankan dari ZIP sumber
 

@@ -1,0 +1,31 @@
+# Render Blueprint (Infrastructure-as-Code) untuk backend MAN AI Office di Free instance.
+# Dokumen resmi: https://render.com/docs/blueprint-spec dan https://render.com/docs/free
+# Nilai secret TIDAK ada di file ini: GEMINI_API_KEY dan APP_ACCESS_TOKEN memakai sync: false
+# sehingga Render meminta nilainya saat pembuatan Blueprint / diisi manual di dashboard.
+services:
+  - type: web
+    name: man-ai-office-backend
+    runtime: node
+    plan: free
+    region: singapore # terdekat dari Indonesia; region tidak bisa diganti setelah service dibuat
+    autoDeployTrigger: commit # deploy ulang otomatis tiap commit ke branch yang terhubung
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      # --- Secret: isi saat Render meminta, jangan hardcode di sini ---
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_ACCESS_TOKEN
+        sync: false
+      # --- Konfigurasi non-secret ---
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: ALLOWED_ORIGINS
+        value: https://rachmadhafid128-collab.github.io
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: MAX_OUTPUT_TOKENS
+        value: "3000"
+      # PORT tidak perlu diisi: Render menyediakannya sendiri (default 10000) dan server.js membacanya.
+      # TRUST_PROXY tidak perlu diisi: server.js otomatis memakai IP klien dari header Render saat RENDER=true.
